@@ -14,5 +14,8 @@ fn main() {
     let bad = test_race::replay_schedule(1, tids[..], ops_rr[..]);
     assert(!bad.ok && bad.rc == 2);
     assert(test_race::race_diagnostic(bad.rc) == "schedule_thread_out_of_range");
+    assert(test_race::race_diagnostic(99) == "unknown_error");
+    let e1 = test_race::replay_schedule(0, tids[..], ops_ww[..]);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
