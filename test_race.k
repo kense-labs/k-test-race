@@ -1,7 +1,7 @@
 namespace test_race;
 
 import std;
-import .internal.core;
+import .internal.test_race_core;
 
 struct ReplayReport {
     ok:            bool = false,
@@ -28,7 +28,7 @@ fn replay_schedule(threads: i64, tids: const i64[:], ops: const i64[:]) -> Repla
     for i in 0..tids.len {
         let tid = tids[i];
         let step = ops[i];
-        if !core::valid_tid(tid, threads) || (step != 0 && step != 1) {
+        if !test_race_core::valid_tid(tid, threads) || (step != 0 && step != 1) {
             return ReplayReport { ok: false, rc: 2, .. };
         }
         if prev_tid >= 0 && prev_tid != tid {

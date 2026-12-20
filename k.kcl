@@ -1,6 +1,6 @@
 package {
     name = "test_race"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0858 K 并发交错重放 (开发与运维 / 自动化测试)"

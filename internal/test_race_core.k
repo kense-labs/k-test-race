@@ -1,4 +1,4 @@
-namespace core;
+namespace test_race_core;
 
 import std;
 
