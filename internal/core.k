@@ -1,0 +1,7 @@
+namespace core;
+
+import std;
+
+fn valid_tid(tid: i64, threads: i64) -> bool {
+    return tid >= 0 && tid < threads;
+}
