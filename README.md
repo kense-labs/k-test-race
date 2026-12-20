@@ -1,6 +1,6 @@
 # k-test-race
 
-K0858 · 并发交错重放 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0858 · 并发交错重放 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 确定性并发交错调度重放器，校验线程数与调度序列中的线程 ID 合法性，模拟共享计数器非原子交错并检测丢失更新竞争。
 
@@ -11,7 +11,7 @@ K0858 · 并发交错重放 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import test_race;`：
 
 ```sh
-k add kense-labs/k-test-race --version "^0.1.0"
+k add kense-labs/k-test-race --version "^0.1.1"
 k lock
 k audit
 ```
