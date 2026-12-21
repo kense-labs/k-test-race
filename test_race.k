@@ -10,7 +10,7 @@ struct ReplayReport {
     race_detected: bool = false,
 }
 
-fn race_diagnostic(rc: i64) -> const u8[:] {
+inline fn race_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_thread_count_or_schedule"; }
     if rc == 2 { return "schedule_thread_out_of_range"; }
@@ -18,7 +18,7 @@ fn race_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // ops[i]: 0=read, 1=write on shared var; tids[i]: thread id
-fn replay_schedule(threads: i64, tids: const i64[:], ops: const i64[:]) -> ReplayReport {
+inline fn replay_schedule(threads: i64, tids: const i64[:], ops: const i64[:]) -> ReplayReport {
     if threads <= 0 || threads > 8 || tids.len == 0 || tids.len != ops.len {
         return ReplayReport { ok: false, rc: 1, .. };
     }
